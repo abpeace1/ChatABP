@@ -943,3 +943,97 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Standard icon language (/public/icons) */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.brand-mark-img {
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  border-radius: 10px;
+  display: block;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
+}
+
+.icon-muted {
+  opacity: 0.62;
+}
+
+.icon-accent {
+  filter: invert(27%) sepia(87%) saturate(2154%) hue-rotate(213deg) brightness(95%) contrast(94%);
+}
+
+.icon-invert {
+  filter: brightness(0) invert(1);
+}
+
+.icon-send {
+  filter: brightness(0) invert(1);
+}
+
+.send-button:disabled .icon-send {
+  filter: none;
+  opacity: 0.4;
+}
+
+.icon-spin {
+  animation: spin 0.8s linear infinite;
+}
+
+.dark .icon {
+  filter: brightness(0) invert(0.88);
+}
+
+.dark .icon-accent {
+  filter: invert(66%) sepia(38%) saturate(2400%) hue-rotate(192deg) brightness(102%) contrast(96%);
+}
+
+.dark .icon-invert,
+.dark .icon-send {
+  filter: brightness(0) invert(1);
+}
+
+.dark .send-button:disabled .icon-send {
+  filter: brightness(0) invert(0.6);
+  opacity: 0.5;
+}
+
+.top-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.code-header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.delete-chat {
+  display: grid;
+  place-items: center;
+}
+
+.delete-chat:hover .icon {
+  filter: invert(19%) sepia(88%) saturate(3017%) hue-rotate(348deg) brightness(86%) contrast(93%);
+  opacity: 1;
+}
+
+.welcome-bottom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.privacy-note > .icon {
+  margin-top: 1px;
+}

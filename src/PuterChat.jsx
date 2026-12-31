@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import puter from '@heyputer/puter.js';
+import Icon from './components/Icon';
 
 function InlineText({ text }) {
   const pieces = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g);
@@ -34,7 +35,7 @@ function MessageContent({ content }) {
   flushParagraph();
 
   return <div className="rich-content">{blocks.map((block, index) => {
-    if (block.type === 'code') return <pre className="code-block" key={index}><div className="code-header"><span>{block.language || 'CODE'}</span><button onClick={() => navigator.clipboard?.writeText(block.lines.join('\n'))}>Copy code</button></div><code>{block.lines.join('\n')}</code></pre>;
+    if (block.type === 'code') return <pre className="code-block" key={index}><div className="code-header"><span>{block.language || 'CODE'}</span><button onClick={() => navigator.clipboard?.writeText(block.lines.join('\n'))}><Icon name="copy" size={12} className="icon-invert" /> Copy code</button></div><code>{block.lines.join('\n')}</code></pre>;
     if (block.type === 'line') {
       if (/^#{1,3}\s/.test(block.line)) { const level = block.line.match(/^#+/)[0].length; const Heading = `h${level + 2}`; return <Heading key={index}><InlineText text={block.line.replace(/^#{1,3}\s/, '')} /></Heading>; }
       if (/^[-*]\s/.test(block.line)) return <div className="rich-list-item" key={index}><span>•</span><InlineText text={block.line.replace(/^[-*]\s/, '')} /></div>;
@@ -93,15 +94,15 @@ export default function PuterChat({ initialMessages = [], initialPrompt = '', on
   return <div className={`chat-wrap ${compact ? 'compact-chat' : ''}`}>
     {!compact && <div className="message-list">
       {messages.map((message, index) => <div className={`message-row ${message.role}`} key={`${message.role}-${index}`}>
-        <div className={`message-avatar ${message.role}`}>{message.role === 'assistant' ? '⚡' : 'Y'}</div>
+        <div className={`message-avatar ${message.role}`}><Icon name={message.role === 'assistant' ? 'bot' : 'user'} size={17} className={message.role === 'assistant' ? 'icon-accent' : 'icon-muted'} /></div>
         <div className="message-body"><div className="message-name">{message.role === 'assistant' ? 'ChatABP' : 'You'}</div><div className="message-content"><MessageContent content={message.content} /></div></div>
       </div>)}
-      {loading && <div className="message-row assistant"><div className="message-avatar assistant">⚡</div><div className="message-body"><div className="message-name">ChatABP</div><div className="typing"><i /><i /><i /><span>Thinking it through…</span></div></div></div>}
+      {loading && <div className="message-row assistant"><div className="message-avatar assistant"><Icon name="bot" size={17} className="icon-accent" /></div><div className="message-body"><div className="message-name">ChatABP</div><div className="typing"><i /><i /><i /><span>Thinking it through…</span></div></div></div>}
       <div ref={endRef} />
     </div>}
     <form className="composer" onSubmit={submit}>
       <textarea ref={inputRef} value={prompt} onChange={event => setPrompt(event.target.value)} onKeyDown={onKeyDown} placeholder="Ask anything, paste notes, or think out loud..." rows={2} aria-label="Your message" disabled={loading} />
-      <div className="composer-bottom"><span className="composer-hint">Shift + Enter for new line <span>·</span> Enter to send</span><button className="send-button" type="submit" disabled={!prompt.trim() || loading} aria-label="Send message">{loading ? <span className="spinner" /> : '↑'}</button></div>
+      <div className="composer-bottom"><span className="composer-hint">Shift + Enter for new line <span>·</span> Enter to send</span><button className="send-button" type="submit" disabled={!prompt.trim() || loading} aria-label="Send message">{loading ? <Icon name="loader" size={15} className="icon-spin icon-invert" /> : <Icon name="send" size={15} className="icon-send" />}</button></div>
     </form>
   </div>;
 }
